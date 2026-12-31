@@ -10,4 +10,4 @@ class Assignment:
 
     def __post_init__(self):
         if self.estimated_minutes <= 0:
-            raise ValueError("length must be positive")
+            raise ValueError("estimated_minutes must be positive")
