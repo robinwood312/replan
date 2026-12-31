@@ -1,6 +1,8 @@
+from datetime import datetime
 from datetime import date
 import pytest
 from replan.models import Assignment
+from replan.models import AvailabilityWindow
 
 def test_assignment_rejects_zero_minutes():
     with pytest.raises(ValueError):
@@ -15,3 +17,15 @@ def test_assignment_stores_valid_values():
     assert assignment.name == "X"
     assert assignment.estimated_minutes == 60
     assert assignment.due_date == due
+
+def test_availabilitywindow_rejects_end_before_start():
+    with pytest.raises(ValueError):
+        AvailabilityWindow(start=datetime(2027, 1, 15, 20, 0), end=datetime(2027, 1, 15, 18, 0))
+
+
+def test_availabilitywindow_stores_valid_values():
+
+    assignment = AvailabilityWindow(start=datetime(2027, 1, 15, 18, 0), end=datetime(2027, 1, 15, 20, 0))
+
+    assert assignment.start == datetime(2027, 1, 15, 18, 0)
+    assert assignment.end == datetime(2027, 1, 15, 20, 0)
