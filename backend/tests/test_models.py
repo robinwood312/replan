@@ -1,6 +1,6 @@
 import pytest
 from replan.models import Assignment
 
-def test_assignment_zero_pages():
+def test_assignment_zero_minutes():
     with pytest.raises(ValueError):
-        Assignment(name="X", length=0, due_date=0)
+        Assignment(id=1, name="X", estimated_minutes=0, due_date=0)

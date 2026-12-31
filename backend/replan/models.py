@@ -1,12 +1,13 @@
 from dataclasses import dataclass
-from datatime import date
+from datetime import date
 
 @dataclass
 class Assignment:
+    id: int
     name: str
-    length: int
-    due_date: int
+    estimated_minutes: int
+    due_date: date
 
     def __post_init__(self):
-        if self.length <= 0:
+        if self.estimated_minutes <= 0:
             raise ValueError("length must be positive")
