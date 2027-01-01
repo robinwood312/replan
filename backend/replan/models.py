@@ -21,3 +21,13 @@ class AvailabilityWindow:
     def __post_init__(self):
         if self.start >= self.end:
             raise ValueError("end must be after start")
+
+@dataclass
+class StudySession:
+    assignment_id: id
+    start: datetime
+    end: datetime
+
+    def __post_init__(self):
+        if self.start >= self.end:
+            raise ValueError("end must be after start")

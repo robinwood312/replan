@@ -3,6 +3,7 @@ from datetime import date
 import pytest
 from replan.models import Assignment
 from replan.models import AvailabilityWindow
+from replan.models import StudySession
 
 def test_assignment_rejects_zero_minutes():
     with pytest.raises(ValueError):
@@ -25,7 +26,17 @@ def test_availabilitywindow_rejects_end_before_start():
 
 def test_availabilitywindow_stores_valid_values():
 
-    assignment = AvailabilityWindow(start=datetime(2027, 1, 15, 18, 0), end=datetime(2027, 1, 15, 20, 0))
+    window = AvailabilityWindow(start=datetime(2027, 1, 15, 18, 0), end=datetime(2027, 1, 15, 20, 0))
 
-    assert assignment.start == datetime(2027, 1, 15, 18, 0)
-    assert assignment.end == datetime(2027, 1, 15, 20, 0)
+    assert window.start == datetime(2027, 1, 15, 18, 0)
+    assert window.end == datetime(2027, 1, 15, 20, 0)
+
+def test_studysession_rejects_end_before_start():
+    with pytest.raises(ValueError):
+        StudySession(assignment_id=3, start=datetime(2027, 1, 15, 20, 0), end=datetime(2027, 1, 15, 18, 0))
+
+def test_studysession_stores_valid_values():
+    session = StudySession(assignment_id=4, start=datetime(2027, 1, 15, 18, 0), end=datetime(2027, 1, 15, 20, 0))
+
+    assert session.start == datetime(2027, 1, 15, 18, 0)
+    assert session.end == datetime(2027, 1, 15, 20, 0)
